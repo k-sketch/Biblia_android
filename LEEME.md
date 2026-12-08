@@ -26,7 +26,7 @@ Hace falta un APK/AAB firmado (Build > Generate Signed Bundle) y una cuenta de d
 
 ## Componentes de terceros
 - Iconos: Iconoir (MIT) - https://github.com/iconoir-icons/iconoir
-- Giro de pagina: OpenPageFlip (benhonda, MIT) - https://github.com/benhonda/openpageflip (incluido dentro de www/index.html)
+- Cambio de pagina: Swiper (MIT) - https://github.com/nolimits4web/swiper (incluido dentro de www/index.html: modulos Virtual, Zoom, Fade y Creative)
 - Orientacion: en telefonos la app queda fija en vertical (MainActivity.java); en tablets gira libremente.
 
 ## Aviso sobre GitHub Actions
@@ -37,3 +37,4 @@ Si en tu repositorio siguen apareciendo avisos de Node.js 20 o de setup-java v4,
 ## Pantalla completa
 En Android la app usa pantalla completa (se ocultan las barras del sistema; reaparecen al deslizar desde el borde).
 Las barras flotantes de la app se ocultan solas si tapan el texto; un toque en el centro de la pagina las muestra.
+La lectura es continua: se pasa de un libro al siguiente sin botones. Una pulsacion larga sobre un versiculo abre el menu de subrayado de colores y notas.
