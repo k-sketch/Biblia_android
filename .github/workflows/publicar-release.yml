@@ -1,0 +1,26 @@
+name: Publicar APK en Releases de GitHub
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 17
+      - run: npm install
+      - run: npx cap sync android
+      - run: chmod +x android/gradlew && cd android && ./gradlew assembleDebug
+      - run: cp android/app/build/outputs/apk/debug/app-debug.apk "MiBiblia-${{ github.ref_name }}.apk"
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: MiBiblia-${{ github.ref_name }}.apk
+          generate_release_notes: true
