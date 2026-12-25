@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no, interactive-widget=resizes-visual">
+<title>Mi Biblia</title><!--ICONLINKS-->
+<style>
+/*SWCSS*/
+:root{--bg:#fff;--bar:#fff;--line:#e3e0d8;--fg:#222;--mut:#777;--paper:#fffdf8;--ink:#2a2a2a;--red:#a02424;--hd:#a97800;--field:#f1efe8;--acc:#2f5d8a;--cvbg:#f0eadf;--font:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--tb:56px;--bb:60px;--sb:env(safe-area-inset-bottom,0px);--st:env(safe-area-inset-top,0px);color-scheme:light}
+:root[data-theme=dark]{--bg:#121212;--bar:#1b1b1b;--line:#2f2f2f;--fg:#e8e6e1;--mut:#9a9a9a;--paper:#1d1d1d;--ink:#e4dfd3;--red:#e07a6f;--hd:#f2c94c;--field:#2a2a2a;--acc:#5b93c4;--cvbg:#121212;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--fg);font:14px system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+button,select,input,textarea{font:inherit;color:inherit}
+svg.ic{width:18px;height:18px;flex:none;pointer-events:none}
+.float{position:fixed;z-index:6;background:var(--bar);border:1px solid var(--line);border-radius:999px;box-shadow:0 4px 18px rgba(0,0,0,.16);display:flex;align-items:center;gap:2px;padding:3px;transition:opacity .25s}
+body.ui-hide .float{opacity:0!important;pointer-events:none!important}
+#topbar{top:calc(8px + var(--st));right:8px;width:80px;overflow:hidden;box-sizing:border-box;justify-content:space-between;transition:width .24s ease,opacity .25s}
+#topbar.open{width:min(560px,calc(100% - 16px))}
+#botbar{bottom:calc(10px + var(--sb));left:50%;transform:translateX(-50%);max-width:calc(100% - 12px)}
+.pill{height:36px;min-width:36px;border:0;border-radius:999px;background:transparent;padding:0 12px;cursor:pointer;white-space:nowrap;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:6px;line-height:1}
+.pill.ico{padding:0 9px}
+.pill.on,.pill:active{background:var(--field)}
+.pill.bk{max-width:40vw;overflow:hidden;text-overflow:ellipsis}
+.sep{width:1px;height:22px;background:var(--line);margin:0 3px}
+#q{flex:0 0 0;width:0;min-width:0;padding:0;opacity:0;pointer-events:none;transition:opacity .18s;height:36px;border:0;background:transparent;font-size:15px;outline:none}
+#topbar.open #q{flex:1;padding:0 8px;opacity:1;pointer-events:auto}
+#res{position:fixed;right:8px;top:calc(58px + var(--st));width:min(560px,calc(100% - 16px));box-sizing:border-box;max-height:48vh;overflow:auto;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:14px;display:none;z-index:7;box-shadow:0 10px 30px #0003}
+#res>div{padding:10px 14px;border-bottom:1px solid var(--line);cursor:pointer;font-size:16px}
+#res b{color:var(--hd)}
+#res>div.sg{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-right:6px}
+.ac{flex:none;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--mut)}
+.ac:active{background:var(--field)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{min-width:36px;text-align:center;padding:6px 8px;border:1px solid var(--line);border-radius:8px;cursor:pointer;background:var(--field)}
+#pop{position:fixed;z-index:9;display:none;background:var(--bar);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px #0004;max-height:38vh;overflow:auto;bottom:calc(var(--bb) + var(--sb) + 6px);padding:6px;box-sizing:border-box}
+#pop .it{padding:9px 12px;border-radius:8px;cursor:pointer;white-space:nowrap}
+#pop .it.cur,#pop .g span.cur{background:var(--acc);color:#fff}
+#pop .g{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+#pop .g span{text-align:center;padding:9px 0;border-radius:8px;cursor:pointer;background:var(--field)}
+.card{position:fixed;z-index:8;background:var(--bar);border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 30px #0004;display:none;flex-direction:column;gap:10px;box-sizing:border-box;padding:12px}
+.card.on{display:flex}
+#set{right:8px;top:calc(58px + var(--st));width:min(340px,calc(100% - 16px));max-height:calc(100% - 140px);overflow:auto}
+#xr,#hp,#vm{left:50%;transform:translateX(-50%);bottom:calc(var(--bb) + var(--sb) + 6px);width:min(540px,calc(100% - 16px));max-height:58vh}
+.lst{overflow:auto;display:flex;flex-direction:column;gap:2px}
+.lst .r{padding:8px 6px;border-radius:8px;cursor:pointer;border-bottom:1px solid var(--line)}
+.lst .r:active{background:var(--field)}
+.lst .r small{color:var(--mut);display:block}.lst .r b{color:var(--acc)}
+.lst .r i{display:block;font-style:normal;font-size:15px;color:var(--ink);opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lst .r em{display:block;color:var(--mut);font-style:italic;white-space:pre-wrap;font-size:14px}
+.lst .hr{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.rx{flex:none;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--mut)}
+.rx:active{background:var(--field)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.tab{flex:1;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--field);cursor:pointer}
+.tab.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.chipb{flex:1;min-width:0;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--field);padding:0 10px;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fl{display:flex;gap:6px;align-items:center}
+.fl>label{flex:0 0 66px;color:var(--mut)}
+.fl>select,.fl>button,.btn{flex:1;min-width:0;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--field);padding:0 10px;cursor:pointer}
+.fl>span{flex:1;text-align:center}
+.fl>button.sq{flex:0 0 40px}
+.ib{display:flex;align-items:center;justify-content:center;padding:0!important}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px}
+.btn.pri,.fl>button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.hd{display:flex;align-items:center;gap:8px}.hd b{flex:1}
+.x{width:32px;height:32px;flex:0 0 32px;border-radius:50%;border:0;background:var(--field);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+#vms{font-style:italic;color:var(--mut);max-height:4.4em;overflow:hidden}
+.cc{flex:1;max-width:44px;height:34px;border-radius:50%;border:2px solid transparent;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center}
+.cc.sel{border-color:var(--fg)}.cc.rm{background:var(--field);border-color:var(--line)}
+#vmn{width:100%;box-sizing:border-box;border-radius:10px;border:1px solid var(--line);background:var(--field);padding:8px;resize:none}
+#mdl{position:fixed;inset:0;background:#0007;display:none;align-items:center;justify-content:center;z-index:9}
+#mdl.on{display:flex}
+#mb{background:var(--bar);width:min(460px,92vw);max-height:85vh;overflow:auto;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px;box-sizing:border-box}
+#mb>*{flex:none}#mb small{color:var(--mut)}
+#mb input{height:40px;box-sizing:border-box;border-radius:10px;border:1px solid var(--line);background:var(--field);padding:0 10px;width:100%}
+#llist{max-height:150px;overflow:auto;border:1px solid var(--line);border-radius:10px}
+#llist div{padding:8px 12px;cursor:pointer;display:flex;justify-content:space-between;gap:8px}
+#llist div.cur{background:var(--acc);color:#fff}#llist small{opacity:.7}
+#tlist{display:flex;flex-direction:column;gap:8px}#tlist button{flex:0 0 auto;min-width:84px;height:34px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--field);cursor:pointer}
+progress{width:100%}
+#sw{position:fixed;left:0;right:0;top:var(--st);bottom:var(--sb);overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transition:opacity .16s}
+#swc{width:100%;height:100%}
+#swc .swiper-slide{background:var(--paper)}
+#swc canvas{display:block;width:100%;height:100%}
+#boot{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--mut);background:var(--bg);z-index:2}
+#boot svg.ic{width:44px;height:44px;opacity:.45}
+#empty{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:24px;background:var(--bg);z-index:4}
+#empty .btn{flex:0 0 auto;width:min(300px,100%)}
+.nob #botbar,.nob #q{opacity:.4;pointer-events:none}
+#rot{display:none;position:fixed;inset:0;z-index:30;background:var(--bg);color:var(--fg);flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px}
+#rot svg.ic{width:40px;height:40px}
+@media (orientation:landscape) and (max-height:520px){#rot{display:flex}}
+/* Asistente inicial: una opción debajo de otra, compacto y sin desplazarse */
+#wz{position:fixed;inset:0;z-index:40;background:var(--bg);color:var(--fg);display:none;flex-direction:column;padding:calc(10px + var(--st)) 16px calc(14px + var(--sb));box-sizing:border-box;overflow:auto}
+#wz.on{display:flex}
+.wz-top{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:520px;width:100%;margin:0 auto}
+#wzd{display:flex;gap:6px;align-items:center}#wzd i{width:8px;height:8px;border-radius:6px;background:var(--line);transition:all .25s}#wzd i.on{background:var(--acc);width:22px}
+.wz-body{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;max-width:520px;width:100%;margin:0 auto}
+#wzt{font-size:22px;margin:6px 0 2px;text-align:center;font-weight:600}#wzs{margin:0 0 14px;color:var(--mut);text-align:center}
+#wzo{display:flex;flex-direction:column;gap:8px;width:100%}
+.wo{display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:14px;border:1.5px solid var(--line);background:var(--field);cursor:pointer}
+.wo.sel{border-color:var(--acc)}
+.wl{flex:1;min-width:0}.wl b{display:flex;align-items:center;gap:8px;font-weight:600}.wl small{display:block;color:var(--mut);margin-top:2px}
+.smp{display:block;margin-top:2px;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}
+.wp{flex:none}
+.ck{flex:none;width:18px;height:18px;border-radius:50%;border:2px solid var(--line);box-sizing:border-box}
+.wo.sel .ck{border-color:var(--acc);background:radial-gradient(var(--acc) 42%,transparent 46%)}
+.mpv{width:64px;height:42px;border-radius:8px;border:1px solid var(--line);padding:7px;box-sizing:border-box;display:flex;flex-direction:column;gap:5px;justify-content:center;background:var(--paper)}
+.mpv i{display:block;height:3px;border-radius:2px;background:var(--line)}
+.mpv.light{background:#fffdf8}.mpv.light i{background:#c9c5bb}.mpv.light i:first-child{background:#a97800}
+.mpv.dark{background:#1d1d1d}.mpv.dark i{background:#4a4a4a}.mpv.dark i:first-child{background:#f2c94c}
+.mpv.vs i{background:var(--mut);opacity:.5}.mpv.lines{gap:7px}
+.pvb{position:relative;width:96px;height:54px;perspective:320px;overflow:hidden;border-radius:8px;background:var(--bg);border:1px solid var(--line)}
+.pvb i{position:absolute;top:6px;bottom:6px;width:46%;border-radius:3px;background:repeating-linear-gradient(var(--paper) 0 5px,var(--line) 5px 6px);box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.pvb.slide i{left:27%}.pvb.slide .pa{animation:pvs1 2.6s ease-in-out infinite}.pvb.slide .pb2{transform:translateX(125%);animation:pvs2 2.6s ease-in-out infinite}
+@keyframes pvs1{0%,15%{transform:translateX(0)}60%,100%{transform:translateX(-125%)}}
+@keyframes pvs2{0%,15%{transform:translateX(125%)}60%,100%{transform:translateX(0)}}
+.pvb.fade i{left:27%}.pvb.fade .pa{animation:pvf1 2.6s ease-in-out infinite}.pvb.fade .pb2{opacity:0;background:repeating-linear-gradient(var(--field) 0 5px,var(--acc) 5px 6px);animation:pvf2 2.6s ease-in-out infinite}
+@keyframes pvf1{0%,15%{opacity:1}60%,100%{opacity:0}}
+@keyframes pvf2{0%,15%{opacity:0}60%,100%{opacity:1}}
+.pvb.stack i{left:27%}.pvb.stack .pb2{animation:pvk2 2.6s ease-in-out infinite}.pvb.stack .pa{z-index:2;transform:translateX(130%);animation:pvk1 2.6s ease-in-out infinite;box-shadow:-6px 0 10px rgba(0,0,0,.28)}
+@keyframes pvk1{0%,15%{transform:translateX(130%)}60%,100%{transform:translateX(0)}}
+@keyframes pvk2{0%,15%{transform:scale(1);filter:brightness(1)}60%,100%{transform:scale(.92);filter:brightness(.7)}}
+</style></head><body class="nob">
+<div id="topbar" class="float"><button id="sb" class="pill ico" title="Buscar cita bíblica">{{i:search}}</button><input id="q" type="search" placeholder="Buscar cita bíblica" autocomplete="off"><button id="gear" class="pill ico" title="Ajustes">{{i:settings}}</button></div>
+<div id="res"></div>
+<div id="sw"><div id="boot">{{i:book}}</div><div id="swc" class="swiper"><div class="swiper-wrapper"></div></div></div>
+<div id="botbar" class="float"><button id="bkb" class="pill bk" data-p="b" title="Libro"></button><button id="chb" class="pill" data-p="c" title="Capítulo"></button><button id="vsb" class="pill" data-p="v" title="Versículo"></button><span class="sep"></span><button id="xrb" class="pill ico" title="Conexiones">{{i:link}}</button><button id="hsb" class="pill ico" title="Historial y marcas">{{i:clock-rotate-right}}</button><button id="zr" class="pill ico" title="Restablecer zoom" style="display:none">{{i:zoom-out}}</button><button id="backb" class="pill ico" title="Volver" style="display:none">{{i:arrow-left}}</button></div>
+<div id="pop"></div>
+<div id="xr" class="card"><div class="hd"><b id="xrt">Conexiones</b><button id="xrx" class="x">{{i:xmark}}</button></div>
+<div class="fl"><button id="xrbb" class="chipb">Todos los libros</button><button id="xrvb" class="chipb">Todos los versículos</button></div>
+<div id="xrl" class="lst"></div><small style="color:var(--mut)">Referencias cruzadas: OpenBible.info (CC BY 4.0), vía trekhleb/bible-cross-references.</small></div>
+<div id="hp" class="card"><div class="hd"><button id="hpt1" class="tab on">Historial</button><button id="hpt2" class="tab">Marcas</button><button id="hpc" class="x" title="Borrar historial">{{i:trash}}</button><button id="hpx" class="x">{{i:xmark}}</button></div><div id="hpl" class="lst"></div></div>
+<div id="vm" class="card"><div class="hd"><b id="vmt"></b><button id="vmx" class="x">{{i:xmark}}</button></div><div id="vms"></div>
+<div id="vmc" class="fl"><button class="cc" data-k="y" style="background:#f2c94c"></button><button class="cc" data-k="g" style="background:#5fbf6e"></button><button class="cc" data-k="b" style="background:#5aa7e8"></button><button class="cc" data-k="p" style="background:#ee6f9a"></button><button class="cc" data-k="v" style="background:#a97ae0"></button><button class="cc rm" data-k="x" title="Quitar subrayado">{{i:xmark}}</button></div>
+<textarea id="vmn" rows="3" placeholder="Escribe una nota para este versículo…"></textarea>
+<div class="fl"><button id="vmsave" class="ib pri" title="Guardar y cerrar">{{i:check}}</button><button id="vmcopy" class="ib" title="Copiar versículo">{{i:copy}}</button><button id="vmdel" class="ib" title="Borrar nota">{{i:trash}}</button></div></div>
+<div id="set" class="card">
+<div class="fl"><label>Biblia</label><select id="vs"></select><button id="del" class="ib sq" title="Eliminar esta Biblia" style="color:#c0392b">{{i:trash}}</button></div>
+<div class="fl"><label>Tema</label><button id="thl" class="ib" title="Claro">{{i:sun-light}}</button><button id="thd" class="ib" title="Oscuro">{{i:half-moon}}</button></div>
+<div class="fl"><label>Letra</label><select id="fsel"></select></div>
+<div class="fl"><label>Tamaño</label><button id="fm" class="ib" title="Letra más pequeña">{{i:minus}}</button><span id="zv">100%</span><button id="fp" class="ib" title="Letra más grande">{{i:plus}}</button></div>
+<div class="fl"><label>Texto</label><button id="tl" class="ib" title="Izquierda">{{i:align-left}}</button><button id="tc" class="ib" title="Centro">{{i:align-center}}</button><button id="tj" class="ib" title="Justificado">{{i:align-justify}}</button></div>
+<div class="fl"><label>Versículos</label><button id="vf" class="ib" title="Seguidos">{{i:wrap-text}}</button><button id="vlb" class="ib" title="Uno por línea">{{i:list}}</button></div>
+<div class="fl"><label>Hoja</label><button id="mvs" class="ib" title="Deslizar">{{i:swipe-left-gesture}}</button><button id="mvf" class="ib" title="Fundido">{{i:eye}}</button><button id="mvk" class="ib" title="Apilar">{{i:multiple-pages}}</button></div>
+<div class="fl"><label>Libros</label><button id="ob" class="ib" title="Orden de la Biblia">{{i:book}}</button><button id="oa" class="ib" title="Orden alfabético">{{i:sort-down}}</button></div>
+<div class="fl"><button id="api" class="ib pri" title="Descargar Biblia por internet">{{i:download}}</button><button id="imp" class="ib" title="Importar archivo (JSON, XML o USFX)">{{i:upload}}</button></div>
+</div>
+<div id="empty"><div style="font-size:1.3em;font-weight:600">Aún no hay ninguna Biblia</div><div style="color:var(--mut)">Descarga una por internet o importa un archivo.</div><button id="e1" class="btn pri">{{i:download}} Descargar Biblia por internet</button><button id="e2" class="btn">{{i:upload}} Importar archivo</button></div>
+<input type="file" id="file" accept=".json,.xml,application/json,text/xml,application/xml" hidden>
+<div id="mdl"><div id="mb">
+<div class="hd"><b style="font-size:1.1em">Descargar Biblia</b><button id="mx" class="x">{{i:xmark}}</button></div>
+<b>1. Idioma</b><input id="lf" placeholder="Escribe un idioma (ej. español)…" autocomplete="off"><div id="llist"></div>
+<b>2. Traducciones</b><div id="tlist"><small>Primero elige un idioma.</small></div>
+<progress id="pr" hidden></progress><small id="mm"></small>
+<small>Fuentes: GitHub (scrollmapper/bible_databases, thiagobodruk/bible, mrk214/bible-data-es-spa y seven1m/open-bibles) y HelloAO (bible.helloao.org).</small>
+</div></div>
+<div id="wz"><div class="wz-top"><button id="wzb" class="x">{{i:arrow-left}}</button><div id="wzd"></div><span style="flex:0 0 32px"></span></div><div class="wz-body"><h2 id="wzt"></h2><p id="wzs"></p><div id="wzo"></div></div></div>
+<div id="rot">{{i:smartphone-device}}<div style="font-size:1.1em;font-weight:600">Usa el teléfono en vertical</div><div style="color:var(--mut)">Esta Biblia está pensada para leerse con el teléfono en posición vertical.</div></div>
+<script>/*SWJS*/</script>
+<script>
+/*APPJS*/
+</script></body></html>

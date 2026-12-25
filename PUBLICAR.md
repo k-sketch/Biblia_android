@@ -57,3 +57,13 @@ El numero de version sube solo en cada ejecucion (hace falta en cada actualizaci
 - Compartir el APK directamente (WhatsApp, Drive, correo) o subirlo a "Releases" de tu repositorio de GitHub.
 - Otras tiendas: Samsung Galaxy Store, Amazon Appstore, F-Droid (para apps de codigo abierto).
 - iPhone: hace falta una Mac y una cuenta de Apple Developer (99 USD al año).
+
+## Si el icono no cambia en el cajón de aplicaciones
+Android guarda en caché el icono de la app. Desinstala la versión anterior de Mi Biblia, instala el APK nuevo y,
+si tu lanzador sigue mostrando el icono viejo, reinicia el teléfono. Esta versión añade además el icono
+monocromático para los "iconos temáticos" de Android 13 o superior, y el número de versión sube en cada
+compilación, lo que ayuda a que el sistema refresque el icono.
+
+## Carpeta fuentes/
+Contiene el código fuente de la app (p1.js a p4.js, src.html) y `build.py` para volver a generar `www/index.html`
+(ejecuta antes `sh setup.sh`; requiere Node y Python). Sirve si quieres hacer más cambios.
